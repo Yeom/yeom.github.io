@@ -148,10 +148,47 @@ function graph({dot,path,box,grad}){
     dot(x,y,r,r>10?'#703ade':'#b29ce9','white',2);
   });
 }
-const artists={auctions:auction,cue,briefing,phrases:graph};
+// A schematic sequence of searches branching from the same starting point.
+function sessions({c,dot,path,box,grad}){
+  box(0,0,540,210,0,grad(['#d3edff','#ebf6ff','#cdeaff']));
+  for(let i=0;i<22;i++)for(let j=0;j<9;j++)dot(i*26+8,j*26+2,1.1,'#85b2f17d');
+  const step=(x,y,u,v,width,clr)=>{
+    const m=(x+u)/2;
+    c.beginPath();c.moveTo(x,y);c.bezierCurveTo(m,y,m,v,u,v);
+    c.strokeStyle=clr;c.lineWidth=width;c.stroke();
+  };
+  const branches=[[230,54,450,20],[230,54,475,81],[230,156,475,129],[230,156,450,190]];
+  for(const b of branches)step(...b,3.4,'#7fb6f7');
+  step(106,105,230,156,5,'#7fb6f7');
+  step(106,105,230,54,6,blue);
+  step(...branches[1],6,blue);
+  for(const [x,y,r,col] of [[230,156,14,'#6eaff6'],[450,20,7,'#6eaff6'],[450,190,7,'#6eaff6'],[475,129,7,'#6eaff6'],[230,54,14,blue],[475,81,11,blue]]){
+    dot(x,y,r+6,'#2068ff1c');dot(x,y,r,col,'#fff',3);
+  }
+  c.save();c.shadowBlur=25;c.shadowColor='#2c68bc49';c.shadowOffsetY=6;
+  dot(94,105,46,'white');c.restore();
+  dot(89,100,16,'#e4f4ff',blue,6);
+  c.lineCap='round';path([[101,112],[116,127]],blue,6.5);
+}
+const artists={ocean:sessions,auctions:auction,cue,briefing,phrases:graph};
 document.querySelectorAll('[data-art]').forEach(el=>(artists[el.dataset.art]||graph)(drawing(el,540,210)));
 const bid=document.getElementById('bid');
 if(bid)bid.addEventListener('input',()=>{
   document.getElementById('amount').value=bid.value;
   document.getElementById('win').value=(Number(bid.value)*25)+'%';
 });
+
+// Preserve the case being read when switching languages or opening a shared URL.
+function followSection(){
+  const anchor=document.getElementById(location.hash.slice(1));
+  if(anchor?.classList.contains('project')){
+    const detail=anchor.querySelector('details');
+    if(detail)detail.open=true;
+  }
+  for(const a of document.querySelectorAll('.lang a')){
+    const dest=a.getAttribute('href').split('#')[0];
+    a.setAttribute('href',dest+(anchor?location.hash:''));
+  }
+}
+followSection();
+window.addEventListener('hashchange',followSection);

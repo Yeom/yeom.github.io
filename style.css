@@ -40,7 +40,27 @@ a svg{width:15px;height:15px;flex:none}
 #surface{position:absolute;width:100%;height:100%;inset:0}
 h2{font-size:clamp(29px,2.5vw,37px);letter-spacing:-.05em;line-height:1.22;font-weight:600}
 h3{font-weight:550;font-size:23px;line-height:1.28;letter-spacing:-.036em}
-.gallery{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:46px 30px;margin-top:28px}
+.gallery,.studies{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:46px 30px;margin-top:28px}
+.studies{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.study-case .case-body{display:flex;height:100%;flex-direction:column}
+.study-case h3{margin:19px 0 8px;font-size:26px;font-weight:600}
+.study-case h4{margin:18px 0 4px;font-size:15px;font-weight:600}
+.study-case .question{color:var(--ink);font-weight:450;line-height:1.5;font-size:17px}
+.study-case p{font-size:16px;max-width:100%;line-height:1.57;text-wrap:pretty}
+.study-case p+p{margin-top:10px}
+.study-case .outlinks{margin-top:auto;padding-top:18px;color:var(--blue);font-size:15px}
+.research-label{margin-top:72px;font-size:28px}
+@media screen and (min-width:1051px){
+ .studies{grid-template-rows:auto auto auto auto auto auto auto auto auto;row-gap:0}
+ .study-case,.study-case .case-body{display:grid;grid-template-rows:subgrid;grid-row:span 9}
+ .study-case .outlinks{align-self:start}
+}
+@media screen and (min-width:781px) and (max-width:1050px){
+ .studies{grid-template-columns:1fr;gap:36px}
+ .study-case .case-body{display:grid;grid-template-columns:36% 1fr;column-gap:26px;align-items:start}
+ .study-case .art{grid-row:span 9}
+ .study-case h3{margin-top:0}
+}
 summary{list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
 .art{border-radius:15px;overflow:hidden;aspect-ratio:18/7;background:#eef3ff}
@@ -94,7 +114,8 @@ footer .wrap{justify-content:space-between;padding:32px 0;color:var(--text)}
  .bio{padding:45px 0 0}.bio p{max-width:550px}
  h1{font-size:clamp(38px,10.8vw,60px)}h1:lang(ko){font-size:50px}
  .landscape{height:min(63vw,324px);margin:12px 0 0}
- .gallery{grid-template-columns:1fr;gap:34px;margin-top:22px}
+ .gallery,.studies{grid-template-columns:1fr;gap:34px;margin-top:22px}
+ .study-case h3{font-size:24px}.research-label{margin-top:52px;font-size:25px}
  .project-title{margin-top:14px}.project p{font-size:16px;max-width:100%}
  #experience{margin-top:60px}.job{grid-template-columns:1fr;gap:5px}.study{grid-template-columns:1fr}
  .paper{grid-template-columns:1fr}.job span,.paper span{font-size:14px}.job h3{font-size:20px}
@@ -104,8 +125,8 @@ footer .wrap{justify-content:space-between;padding:32px 0;color:var(--text)}
 @media print{
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body{font-size:10pt;line-height:1.3;letter-spacing:0}
- header,footer,.landscape,details,.skip,.outlinks svg,.paper h3 svg{display:none!important}
- .wrap,.hero,.bio,.gallery,.rows,.print,.outlinks .print{display:block;width:100%;padding:0;margin:0}
+ header,footer,.landscape,details,.skip,.study-case .case-body,.research-label,.outlinks svg,.paper h3 svg{display:none!important}
+ .wrap,.hero,.bio,.gallery,.studies,.rows,.print,.outlinks .print{display:block;width:100%;padding:0;margin:0}
  .hero{position:relative}.position{font-size:13pt;margin-top:2mm}
  .bio p{font-size:10pt;margin:3mm 0 0;max-width:100%;line-height:1.4}
  h1{font-size:27pt}.outlinks{position:absolute;right:0;top:0;display:block;text-align:right}
@@ -123,8 +144,11 @@ footer .wrap{justify-content:space-between;padding:32px 0;color:var(--text)}
  .paper p{font-size:9pt}.paper p:last-child{display:inline}.paper p:first-of-type{display:inline}
  .paper p+p:before{content:" · "}.patent{margin-top:1mm}
  .project,.paper,.job{break-inside:avoid}
- html:lang(ko) .project p,html:lang(ko) .job p{font-size:10pt;line-height:1.47}
- html:lang(ko) .job+.job,html:lang(ko) .project+.project,html:lang(ko) .paper+.paper{margin-top:3mm}
+ .study-case h3{font-size:10pt;margin:0}
+ .study-case p{font-size:9.5pt;line-height:1.32}
+ .gallery{margin-top:2.1mm}
+ html:lang(ko) .project p,html:lang(ko) .job p{font-size:9.8pt;line-height:1.39}
+ html:lang(ko) .job+.job,html:lang(ko) .project+.project,html:lang(ko) .paper+.paper{margin-top:2.4mm}
  .outlinks .social{justify-content:flex-end}
 }
 @media print {

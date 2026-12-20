@@ -19,8 +19,28 @@
 <p>검색과 광고 시스템을 만듭니다. 모델을 바꿨을 때 사용자에게 도움이 될지, 배포 전에 알아내는 방법을 연구합니다.</p><div class="outlinks"><a class="social" href="https://www.linkedin.com/in/hongseon-yeom-381aa4109/" rel="noopener" target="_blank"><svg class="brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3"/><circle cx="6.6" cy="7" r="1.65" fill="white"/><path fill="white" d="M5.2 10h2.9v9H5.2zM10 10h2.8v1.3c.6-1.1 1.7-1.6 3.1-1.6 2.6 0 3.4 1.6 3.4 4.5V19h-2.9v-4.5c0-1.6-.3-2.3-1.6-2.3s-1.9.9-1.9 2.4V19H10z"/></svg>LinkedIn<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a class="social" href="https://github.com/Yeom" rel="noopener" target="_blank"><svg class="brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.35 23.3c.59.11.8-.25.8-.56v-2.16c-3.24.7-3.93-1.37-3.93-1.37-.53-1.36-1.29-1.72-1.29-1.72-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.8 2.74 1.28 3.4.98.1-.75.41-1.26.74-1.55-2.59-.3-5.31-1.3-5.31-5.77 0-1.28.46-2.33 1.2-3.14-.12-.3-.52-1.49.12-3.1 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.85 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.61.24 2.8.12 3.1.75.81 1.2 1.86 1.2 3.14 0 4.48-2.73 5.47-5.33 5.76.42.36.8 1.07.8 2.16v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7"/></svg>GitHub<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a class="print" href="https://yeom.github.io/">yeom.github.io</a></div>
 </div><div class="landscape"><canvas id="surface" width="1200" height="820" aria-hidden="true"></canvas></div></section>
 <section id="projects"><h2>대표 프로젝트</h2>
+<div class="studies"><article class="project study-case" id="ocean">
+              <div class="case-body"><div class="art"><canvas data-art="ocean" width="1080" height="420" aria-hidden="true"></canvas></div><h3><a href="#ocean">OCEAN</a></h3>
+              <p class="question">같은 검색어로 시작해도 그다음에 찾는 정보는 다릅니다. 이 차이를 어떻게 예측할 수 있을까요?</p>
+              <h4>맡은 일</h4><p>검색 기록을 세션별로 묶어 학습 데이터로 만드는 파이프라인을 구축했습니다. 동료들과 일반 검색과 쇼핑 검색을 결합해 검색 행동을 예측하는 언어 모델을 처음부터 학습했습니다.</p>
+              <h4>실험</h4><p>자주 등장하는 검색어와 드문 검색어를 나눠 각각 어떤 후속 검색으로 이어지는지 추적했습니다. 검색 맥락에 따라 질의 분포가 어떻게 달라지는지도 비교했습니다.</p>
+              <p>동료와 함께 후속 검색에서야 쇼핑 의도가 드러나는 사례도 찾았습니다. 사용자가 주제를 바꿀 수도 있어, 다시 검색했다는 사실만으로 첫 검색이 실패했다고 보기는 어렵습니다.</p>
+              <div class="outlinks"><a class="" href="https://www.linkedin.com/in/hongseon-yeom-381aa4109/" rel="noopener" target="_blank">LinkedIn 경력<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></div><div class="print"><h3>OCEAN</h3><p>검색 세션을 가공해 행동 예측 언어 모델을 학습하고, 검색어 빈도와 맥락별로 후속 질의를 분석했습니다.</p></div></article><article class="project study-case" id="cue">
+              <div class="case-body"><div class="art"><canvas data-art="cue" width="1080" height="420" aria-hidden="true"></canvas></div><h3><a href="#cue">Cue</a></h3>
+              <p class="question">“두 번째 식당으로 네 명 예약해 줘.” 검색 도우미는 어느 식당을 말하는지 어떻게 알아낼까요?</p>
+              <h4>맡은 일</h4><p>앞선 대화를 다음 요청에 반영하도록 도구 호출 방식을 설계했습니다. 장소 예약과 장보기를 위해 네이버 지도·쇼핑 API를 연동하고 언어 모델 서빙을 맡았습니다.</p>
+              <h4>실험</h4><p>기본 모델과 장소 검색 지시문을 학습한 모델을 비교했습니다. 식당 이름을 말할 때와 순서로 가리킬 때를 나눠 시험하고, 날짜·시간·인원수를 추출하는 방식도 바꿔봤습니다.</p>
+              <p>호출 문구가 달라도 같은 장소를 찾을 수 있고, 양쪽 결과가 모두 비어도 일치로 잡힙니다. 그래서 호출 문구와 실제 검색 결과를 따로 평가했습니다.</p>
+              <div class="outlinks"><a class="" href="https://navercorp.com/en/media/pressReleasesDetail?seq=31300" rel="noopener" target="_blank">서비스 소개<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></div><div class="print"><h3>Cue</h3><p>예약·쇼핑 도구 호출을 설계하고 후속 질문을 시험했습니다. 호출 문구와 실제 검색 결과의 일치 여부를 따로 평가했습니다.</p></div></article><article class="project study-case" id="briefing">
+              <div class="case-body"><div class="art"><canvas data-art="briefing" width="1080" height="420" aria-hidden="true"></canvas></div><h3><a href="#briefing">AI 브리핑</a></h3>
+              <p class="question">같은 식당을 검색해도 영업시간을 묻는 사람과 두 식당을 비교하는 사람에게 필요한 요약은 다릅니다.</p>
+              <h4>맡은 일</h4><p>검색 의도를 해석하는 모델과 검색 결과를 요약하는 모델을 연결했습니다. 새 정보가 들어올 때 요약을 갱신할 수 있도록 Spark Streaming으로 처리 파이프라인을 만들었습니다.</p>
+              <h4>실험</h4><p>별도의 답변 품질 연구에서는 정보 배치에 따라 선호가 달라지는지 살펴봤습니다. 평가 지시문을 바꿔가며 같은 비교를 반복해 사람과 모델의 판단이 얼마나 일치하는지 측정했습니다.</p>
+              <p>우연히 같은 답을 고를 확률을 고려한 코헨의 카파로 일치도를 구했습니다. 최고점만 보면 일관성을 과대평가할 수 있어 반복 측정값의 평균과 편차를 함께 봤습니다.</p>
+              <div class="outlinks"><a class="" href="https://navercorp.com/en/media/pressReleasesDetail?seq=32400" rel="noopener" target="_blank">서비스 소개<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></div><div class="print"><h3>AI 브리핑</h3><p>여러 모델과 Spark Streaming으로 검색 의도에 맞는 요약을 생성했습니다. 별도 평가에서 사람과 모델의 선호 일치도를 반복 측정했습니다.</p></div></article></div>
+<h2 class="research-label">논문으로 발표한 연구</h2>
 <div class="gallery"><article class="project auctions" id="auctions">
-          <details name="work"><summary><div class="art"><canvas data-art="auctions" width="1080" height="420" aria-hidden="true"></canvas></div>
+          <details><summary><div class="art"><canvas data-art="auctions" width="1080" height="420" aria-hidden="true"></canvas></div>
           <div class="project-title"><h3>광고 경매 정책의 오프라인 평가</h3><i aria-hidden="true"></i></div>
           <p>경쟁 입찰가를 활용해 새 정책이 클릭률을 올릴지 내릴지 배포 전에 예측하는 방법을 연구했습니다.</p></summary>
           <div class="discussion"><p>공동 제1저자로서 경쟁 입찰가 분포로 광고가 노출될 확률을 추정하는 방법을 연구했습니다. 이 확률로 과거 노출 기록에 가중치를 주고 예측값을 2주간의 온라인 A/B 결과와 비교했습니다.</p><p>클릭률이 오를지 내릴지 맞힌 비율은 92.9%로 기준 모델의 78.6%보다 높았습니다. 변화 폭의 예측 오차는 줄지 않았습니다. RMSE는 제안 방법 1.197, 기준 모델 1.187이었습니다.</p><div class="demo"><b>가상 경매 실험</b>
@@ -30,22 +50,8 @@
             <span>낙찰 확률 <output id="win" for="bid">75%</output></span></div>
           <div class="outlinks"><a class="" href="https://arxiv.org/html/2512.03354v1" rel="noopener" target="_blank">논문과 실험 결과<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></div></details>
           <div class="print"><h3>광고 경매 정책의 오프라인 평가</h3><p>경쟁 입찰가로 노출 확률을 추정하는 오프라인 평가 방법을 공동 연구했습니다. 2주간의 A/B 결과에서 클릭률 변화 방향을 92.9% 맞혔습니다. 기준 모델은 78.6%였고 RMSE는 비슷했습니다.</p></div>
-          </article><article class="project cue" id="cue">
-          <details name="work"><summary><div class="art"><canvas data-art="cue" width="1080" height="420" aria-hidden="true"></canvas></div>
-          <div class="project-title"><h3>Cue 대화형 검색</h3><i aria-hidden="true"></i></div>
-          <p>대화로 찾은 식당을 예약하고 레시피의 재료를 구매할 수 있도록 검색과 서비스를 연결했습니다.</p></summary>
-          <div class="discussion"><p>“두 번째 식당으로 예약해 줘”라는 요청을 처리하려면 직전에 보여준 검색 결과를 기억해야 합니다. 언어 모델이 필요한 도구를 호출하고 대화의 맥락을 지도와 쇼핑 서비스에 전달하는 방식을 설계했습니다.</p><p>모델 서빙과 서비스 API 연동을 맡았습니다. 사용자가 식당 추천에서 예약으로, 레시피 탐색에서 재료 구매로 이어갈 수 있게 했습니다.</p>
-          <div class="outlinks"><a class="" href="https://navercorp.com/en/media/pressReleasesDetail?seq=31300" rel="noopener" target="_blank">서비스 소개<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></div></details>
-          <div class="print"><h3>Cue 대화형 검색</h3><p>도구 호출 방식을 설계하고 언어 모델 서빙과 지도·쇼핑 API 연동을 맡아 장소 예약과 레시피 기반 장보기를 구현했습니다.</p></div>
-          </article><article class="project briefing" id="briefing">
-          <details name="work"><summary><div class="art"><canvas data-art="briefing" width="1080" height="420" aria-hidden="true"></canvas></div>
-          <div class="project-title"><h3>검색 AI 브리핑</h3><i aria-hidden="true"></i></div>
-          <p>검색어에 담긴 의도를 파악하고 그에 맞춰 검색 결과를 요약하는 파이프라인을 만들었습니다.</p></summary>
-          <div class="discussion"><p>두 장소를 비교할 때와 영업시간을 확인할 때는 필요한 정보가 다릅니다. 검색 의도를 해석하는 모델과 검색 결과를 바탕으로 요약을 만드는 모델을 연결했습니다.</p><p>새 정보가 들어오면 요약을 갱신할 수 있도록 Spark Streaming으로 연속 처리 파이프라인을 구축했습니다.</p>
-          <div class="outlinks"><a class="" href="https://navercorp.com/en/media/pressReleasesDetail?seq=32400" rel="noopener" target="_blank">서비스 소개<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></div></details>
-          <div class="print"><h3>검색 AI 브리핑</h3><p>여러 언어 모델로 검색 의도에 맞는 요약을 만들고, 새 정보를 반영하도록 Spark Streaming 기반 처리 파이프라인을 구축했습니다.</p></div>
           </article><article class="project phrases" id="phrases">
-          <details name="work"><summary><div class="art"><canvas data-art="phrases" width="1080" height="420" aria-hidden="true"></canvas></div>
+          <details><summary><div class="art"><canvas data-art="phrases" width="1080" height="420" aria-hidden="true"></canvas></div>
           <div class="project-title"><h3>문서 한 편에서 핵심어구 추출</h3><i aria-hidden="true"></i></div>
           <p>정답을 붙인 학습 데이터 없이 논문 한 편에서 주제를 잘 나타내는 표현을 찾는 방법을 연구했습니다.</p></summary>
           <div class="discussion"><p>단어 간 관계를 그래프로 표현하고, 각 단어의 중요도와 수정한 C-value를 결합해 여러 단어로 이루어진 구절의 순위를 정했습니다.</p><p>SemEval 2010과 Inspec에서 성능을 평가했습니다. 논문에 사용한 방법은 공개 Python 코드인 PPScore에서 확인할 수 있습니다.</p>
@@ -54,7 +60,7 @@
           </article></div></section>
 <section id="experience" class="rows"><h2>경력</h2><div><div class="job"><span>2026.02 – 현재</span>
         <h3>NAVER</h3><div><strong>Technical Lead</strong><p>AD Agent</p></div></div><div class="job"><span>2022.01 – 2026.01</span>
-        <h3>NAVER</h3><div><strong>Researcher</strong><p>광고 최적화, Cue와 AI 브리핑을 개발하고 검색 행동을 예측하는 언어 모델을 처음부터 학습했습니다.</p></div></div><div class="job"><span>2021.02 – 2022.01</span>
+        <h3>NAVER</h3><div><strong>Researcher</strong><p>검색 행동 예측, 대화형 검색, 검색 결과 요약과 광고 최적화</p></div></div><div class="job"><span>2021.02 – 2022.01</span>
         <h3>Hyundai Motor Company</h3><div><strong>Research Engineer</strong><p>기계 번역</p></div></div><div class="job"><span>2017.08 – 2021.02</span>
         <h3>NHN</h3><div><strong>Research Engineer</strong><p></p></div></div></div></section>
 <section id="education" class="rows"><h2>학력</h2><div><div class="job study"><span>2015 – 2017</span>
