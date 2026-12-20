@@ -1,0 +1,135 @@
+:root{--ink:#111929;--text:#455166;--blue:#214ef3;--rule:#e1e6ee;--max:1120px;--base:"Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding:30px}
+body,h1,h2,h3,p{margin:0}
+body{font:16px/1.52 var(--base);background:#fff;color:var(--ink);letter-spacing:-.015em;-webkit-font-smoothing:antialiased}
+:lang(ko){word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover h3{color:var(--blue)}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+.skip{position:absolute;top:-100px;left:10%;padding:12px;background:#fff;z-index:5}
+.skip:focus{top:10px}
+.wrap{width:min(87%,var(--max));margin:auto}
+.bar,.tools,.lang,nav,.download,.outlinks,.outlinks a,footer .wrap,.project-title,.demo,.demo label{display:flex;align-items:center}
+header{border-bottom:1px solid #edf0f6}
+.bar{height:82px;gap:56px}
+.logo{display:flex;width:49px}
+.logo svg{overflow:visible;width:100%;height:auto}
+nav{gap:34px;font-size:15px;font-weight:500}
+.tools{margin-left:auto;gap:28px}
+.lang{font-size:13px;font-weight:600;gap:12px}
+.lang a[aria-current=false]{color:#68758d;font-weight:400}
+.lang a:hover{color:var(--blue)}
+.lang a:last-child{border-left:1px solid var(--rule);padding-left:12px}
+.download{gap:9px;padding:11px 18px;background:var(--ink);font-size:14px;color:#fff;border-radius:9px;font-weight:500}
+.download:hover{background:var(--blue);color:white}
+.download svg{width:17px;height:17px}
+.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding:38px 0 48px}
+.bio{z-index:1;padding:42px 0}
+h1{font-size:clamp(50px,5.42vw,73px);font-weight:600;letter-spacing:-.058em;line-height:1.1;margin-left:-.046em}
+h1 small{font-size:.38em;font-weight:400;letter-spacing:-.04em;margin-left:18px;color:var(--text)}
+.position{font-weight:500;font-size:clamp(21px,2vw,26px);line-height:1.35;letter-spacing:-.034em;margin-top:14px}
+.position b{color:var(--blue);font-weight:650}
+.bio p{font-size:clamp(17px,1.45vw,20px);line-height:1.56;max-width:min(94%,500px);margin:21px 0 29px;color:var(--text)}
+.outlinks{gap:27px;flex-wrap:wrap}
+.outlinks a{font-weight:500;gap:6px}
+a svg{width:15px;height:15px;flex:none}
+.brand{width:20px;height:20px;margin-right:2px}
+.outlinks .social svg:last-child{color:#63718b;width:14px}
+.landscape{margin:0 -5% 0 -4%;position:relative;align-self:stretch}
+#surface{position:absolute;width:100%;height:100%;inset:0}
+h2{font-size:clamp(29px,2.5vw,37px);letter-spacing:-.05em;line-height:1.22;font-weight:600}
+h3{font-weight:550;font-size:23px;line-height:1.28;letter-spacing:-.036em}
+.gallery{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:46px 30px;margin-top:28px}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.art{border-radius:15px;overflow:hidden;aspect-ratio:18/7;background:#eef3ff}
+.art canvas{display:block;width:100%;height:100%;transition:transform .38s ease}
+summary:hover canvas{transform:scale(1.035)}
+.project-title{justify-content:space-between;gap:8px;margin:20px 0 8px}
+.project-title i{width:29px;height:29px;border-radius:100%;border:1px solid #c9d0df;position:relative;flex:none}
+.project-title i:before,.project-title i:after{content:"";position:absolute;left:7px;top:13px;width:13px;height:1.5px;background:var(--ink)}
+.project-title i:after{transform:rotate(90deg)}
+[open] .project-title i:after{display:none}
+.project p,.job p,.paper p{color:var(--text);line-height:1.58}
+.project p{max-width:96%;font-size:17px}
+.discussion p{margin-top:13px}
+.discussion .outlinks{margin-top:18px;color:var(--blue);gap:18px}
+.demo{gap:8px 11px;background:#eff4ff;border-radius:12px;margin-top:20px;padding:17px;flex-wrap:wrap;font-size:14px}
+.demo b{font-size:16px}
+.demo p{font-size:15px;margin:0 0 8px}
+.demo label{gap:6px}
+.demo input{min-width:78px;flex:1;accent-color:var(--blue)}
+.demo output{font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
+#win{display:inline-block;min-width:42px}
+.rows{border-top:1px solid var(--rule);display:grid;grid-template-columns:26% 74%;padding:50px 0 62px}
+#experience{margin-top:90px}
+.rows h2{font-size:28px;max-width:230px}
+.job,.paper{display:grid;align-items:baseline;gap:5px 24px}
+.job{grid-template-columns:175px 1fr 1.6fr}
+.job+.job,.paper+.paper{margin-top:26px}
+.job span,.paper span{font-size:14px;color:#59677b;font-variant-numeric:tabular-nums}
+.job h3,.paper h3{font-size:18px;letter-spacing:-.025em}
+.job strong{font-weight:500}
+.job p,.paper p{font-size:15px;margin-top:5px}
+.study{grid-template-columns:175px 1fr}
+.paper{grid-template-columns:60px 1fr}
+.paper h3 a svg{margin-left:7px;color:var(--blue);vertical-align:middle}
+.paper small{white-space:nowrap}
+footer{background:#f6f8fc;font-size:14px}
+footer .wrap{justify-content:space-between;padding:32px 0;color:var(--text)}
+.print,.outlinks .print{display:none}
+@media screen and (max-width:1000px){
+ .bar{gap:30px}.tools,nav{gap:20px}
+ .hero{padding:24px 0 36px}.bio{padding:30px 0}.bio p{margin:17px 0 24px}
+ .rows{display:block;padding:34px 0}.rows h2{margin-bottom:24px;max-width:none}
+ .job{grid-template-columns:165px 1fr 1.3fr}.study{grid-template-columns:165px 1fr}
+ .project h3{font-size:21px}
+}
+@media screen and (max-width:780px){
+ .wrap{width:90%}.bar{height:auto;flex-wrap:wrap;gap:12px;padding:16px 0 12px}
+ .logo{width:42px}.tools{gap:18px}.download{padding:10px 14px;font-size:13px}
+ nav{order:3;flex-basis:100%;justify-content:space-between;gap:0;font-size:14px;padding:5px 0 0}
+ .hero{display:flex;flex-direction:column;align-items:stretch;padding:0 0 26px}
+ .bio{padding:45px 0 0}.bio p{max-width:550px}
+ h1{font-size:clamp(38px,10.8vw,60px)}h1:lang(ko){font-size:50px}
+ .landscape{height:min(63vw,324px);margin:12px 0 0}
+ .gallery{grid-template-columns:1fr;gap:34px;margin-top:22px}
+ .project-title{margin-top:14px}.project p{font-size:16px;max-width:100%}
+ #experience{margin-top:60px}.job{grid-template-columns:1fr;gap:5px}.study{grid-template-columns:1fr}
+ .paper{grid-template-columns:1fr}.job span,.paper span{font-size:14px}.job h3{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art canvas{transition:none}summary:hover canvas{transform:none}}
+@page{size:A4;margin:14mm 16mm}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{font-size:10pt;line-height:1.3;letter-spacing:0}
+ header,footer,.landscape,details,.skip,.outlinks svg,.paper h3 svg{display:none!important}
+ .wrap,.hero,.bio,.gallery,.rows,.print,.outlinks .print{display:block;width:100%;padding:0;margin:0}
+ .hero{position:relative}.position{font-size:13pt;margin-top:2mm}
+ .bio p{font-size:10pt;margin:3mm 0 0;max-width:100%;line-height:1.4}
+ h1{font-size:27pt}.outlinks{position:absolute;right:0;top:0;display:block;text-align:right}
+ .outlinks a{display:block;color:var(--blue);font-size:9.5pt;line-height:1.48}
+ main{display:flex;flex-direction:column}
+ #experience{order:1}#projects{order:2}#education{order:3}#papers{order:4}
+ .rows,#experience,#projects{margin-top:4.2mm;padding-top:2.8mm;border-top:1px solid #ced6e4}
+ main h2,.rows h2{font-size:13pt;letter-spacing:-.015em;margin-bottom:2.2mm;color:#153ec9;max-width:none}
+ .project h3,.job h3,.paper h3{font-size:10pt;font-weight:bold;letter-spacing:-.01em}
+ .project p,.job p,.paper p{max-width:100%;font-size:9.5pt;line-height:1.32;margin-top:.6mm}
+ .job,.study{grid-template-columns:36mm 44mm 1fr;gap:3mm}
+ .study{grid-template-columns:36mm 1fr}
+ .job+.job,.project+.project,.paper+.paper{margin-top:2.1mm}.study+.study{margin-top:1mm}
+ .job span,.paper span{font-size:9.25pt}.paper{grid-template-columns:11mm 1fr;gap:2mm}
+ .paper p{font-size:9pt}.paper p:last-child{display:inline}.paper p:first-of-type{display:inline}
+ .paper p+p:before{content:" · "}.patent{margin-top:1mm}
+ .project,.paper,.job{break-inside:avoid}
+ html:lang(ko) .project p,html:lang(ko) .job p{font-size:10pt;line-height:1.47}
+ html:lang(ko) .job+.job,html:lang(ko) .project+.project,html:lang(ko) .paper+.paper{margin-top:3mm}
+ .outlinks .social{justify-content:flex-end}
+}
+@media print {
+ .bio{position:static;z-index:auto}
+ .bio p{text-wrap:balance}
+ main{display:block}
+ .hero{border:0}
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hongseon Yeom | Technical Lead at NAVER</title>
+<meta name="description" content="I build search and advertising systems. I study how to predict the impact of a model change before it reaches users.">
+<link rel="alternate" hreflang="ko" href="ko.html"><link rel="alternate" hreflang="en" href="index.html">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<script defer src="terrain.js"></script></head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="logo" href="#top" aria-label="Hongseon Yeom"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 36"><path d="M2 32 11 4h7l-3.6 11H25l3.6-11h7l-9.1 28h-7l3.5-10.9H12.4L9 32zM37 4l3.3 10.5L48.5 4H56L42 22.4 39 32h-7l3.5-11-2.2-6.4z" fill="#214ef3"/></svg></a>
+<nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#papers">Publications</a></nav>
+<div class="tools"><div class="lang"><a href="index.html" lang="en" aria-current="true">EN</a><a href="ko.html" lang="ko" aria-current="false">KO</a></div>
+<a class="download" download href="Hongseon-Yeom.pdf"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CV</a></div></div></header>
+<main class="wrap" id="main">
+<section class="hero"><div class="bio">
+<h1>Hongseon Yeom</h1>
+<div class="position">Technical Lead at <b>NAVER</b></div>
+<p>I build search and advertising systems. I study how to predict the impact of a model change before it reaches users.</p><div class="outlinks"><a class="social" href="https://www.linkedin.com/in/hongseon-yeom-381aa4109/" rel="noopener" target="_blank"><svg class="brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="3"/><circle cx="6.6" cy="7" r="1.65" fill="white"/><path fill="white" d="M5.2 10h2.9v9H5.2zM10 10h2.8v1.3c.6-1.1 1.7-1.6 3.1-1.6 2.6 0 3.4 1.6 3.4 4.5V19h-2.9v-4.5c0-1.6-.3-2.3-1.6-2.3s-1.9.9-1.9 2.4V19H10z"/></svg>LinkedIn<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a class="social" href="https://github.com/Yeom" rel="noopener" target="_blank"><svg class="brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7A11.6 11.6 0 0 0 8.35 23.3c.59.11.8-.25.8-.56v-2.16c-3.24.7-3.93-1.37-3.93-1.37-.53-1.36-1.29-1.72-1.29-1.72-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.8 2.74 1.28 3.4.98.1-.75.41-1.26.74-1.55-2.59-.3-5.31-1.3-5.31-5.77 0-1.28.46-2.33 1.2-3.14-.12-.3-.52-1.49.12-3.1 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.85 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.61.24 2.8.12 3.1.75.81 1.2 1.86 1.2 3.14 0 4.48-2.73 5.47-5.33 5.76.42.36.8 1.07.8 2.16v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7"/></svg>GitHub<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a class="print" href="https://yeom.github.io/">yeom.github.io</a></div>
+</div><div class="landscape"><canvas id="surface" width="1200" height="820" aria-hidden="true"></canvas></div></section>
+<section id="projects"><h2>Selected projects</h2>
+<div class="gallery"><article class="project auctions" id="auctions">
+          <details name="work"><summary><div class="art"><canvas data-art="auctions" width="1080" height="420" aria-hidden="true"></canvas></div>
+          <div class="project-title"><h3>Evaluating ad auctions offline</h3><i aria-hidden="true"></i></div>
+          <p>I used competing bids to predict how a new policy would change click-through rates before running it live.</p></summary>
+          <div class="discussion"><p>As co-first author, I studied how to estimate exposure probabilities from competing bids. We used these probabilities to reweight past impressions and compared our predictions with two weeks of online A/B results.</p><p>The model predicted the direction of click-through rate changes correctly 92.9% of the time, compared with 78.6% for the baseline. The size of the change remained harder to predict. RMSE was 1.197 versus 1.187 for the baseline.</p><div class="demo"><b>Try a synthetic auction</b>
+            <p>A rival bids 1, 2, 3 or 4 with equal probability. You win ties. Move your bid to see how often your ad wins.</p>
+            <label for="bid">Your bid <output id="amount" for="bid">3</output></label>
+            <input type="range" id="bid" min="0" max="4" step="1" value="3">
+            <span>Win probability <output id="win" for="bid">75%</output></span></div>
+          <div class="outlinks"><a class="" href="https://arxiv.org/html/2512.03354v1" rel="noopener" target="_blank">Paper &amp; results<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></div></details>
+          <div class="print"><h3>Evaluating ad auctions offline</h3><p>Co-developed an off-policy evaluation method for ad auctions. On two weeks of A/B data, CTR directional accuracy reached 92.9% versus 78.6% for the baseline. RMSE was comparable.</p></div>
+          </article><article class="project cue" id="cue">
+          <details name="work"><summary><div class="art"><canvas data-art="cue" width="1080" height="420" aria-hidden="true"></canvas></div>
+          <div class="project-title"><h3>Cue, conversational search</h3><i aria-hidden="true"></i></div>
+          <p>I connected search conversations to actions, from reserving a restaurant to shopping for ingredients.</p></summary>
+          <div class="discussion"><p>A follow-up like “Book the second one” only makes sense if the system remembers the list it just showed. I designed how the language model calls tools and passes that context to NAVER Map and Shopping.</p><p>I worked across model serving and API integration so people could move from a place recommendation to a reservation, or from a recipe to a list of ingredients to buy.</p>
+          <div class="outlinks"><a class="" href="https://navercorp.com/en/media/pressReleasesDetail?seq=31300" rel="noopener" target="_blank">Product overview<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></div></details>
+          <div class="print"><h3>Cue, conversational search</h3><p>Designed tool calls, served language models and integrated Map and Shopping APIs for restaurant reservations and recipe-based shopping.</p></div>
+          </article><article class="project briefing" id="briefing">
+          <details name="work"><summary><div class="art"><canvas data-art="briefing" width="1080" height="420" aria-hidden="true"></canvas></div>
+          <div class="project-title"><h3>AI Briefing for search</h3><i aria-hidden="true"></i></div>
+          <p>I built a pipeline that uses the intent behind a query to decide what a search summary should cover.</p></summary>
+          <div class="discussion"><p>Someone comparing two places needs different details from someone looking for opening hours. I linked language models that interpret the query and compose a summary from search results.</p><p>I built a continuous processing pipeline with Spark Streaming to keep summaries up to date as new inputs arrived.</p>
+          <div class="outlinks"><a class="" href="https://navercorp.com/en/media/pressReleasesDetail?seq=32400" rel="noopener" target="_blank">Product overview<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></div></details>
+          <div class="print"><h3>AI Briefing for search</h3><p>Built a multi-model search summarization pipeline and used Spark Streaming to refresh intent-aware briefings as new information arrived.</p></div>
+          </article><article class="project phrases" id="phrases">
+          <details name="work"><summary><div class="art"><canvas data-art="phrases" width="1080" height="420" aria-hidden="true"></canvas></div>
+          <div class="project-title"><h3>Keyphrases from a single document</h3><i aria-hidden="true"></i></div>
+          <p>I studied how to identify the phrases that best describe a paper without training on a labeled collection.</p></summary>
+          <div class="discussion"><p>We represented words as a graph and combined their importance scores with a modified C-value method for ranking multiword phrases. The method works with a single document.</p><p>We evaluated the method on SemEval 2010 and Inspec. The paper and its Python implementation, PPScore, are available below.</p>
+          <div class="outlinks"><a class="" href="https://doi.org/10.1016/j.csl.2019.04.008" rel="noopener" target="_blank">Journal article<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a><a class="" href="https://github.com/Yeom/PPScore" rel="noopener" target="_blank">PPScore on GitHub<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></div></div></details>
+          <div class="print"><h3>Keyphrases from a single document</h3><p>Combined graph ranking with a modified C-value method, evaluated on SemEval 2010 and Inspec, and released the PPScore implementation.</p></div>
+          </article></div></section>
+<section id="experience" class="rows"><h2>Experience</h2><div><div class="job"><span>Feb 2026 – Present</span>
+        <h3>NAVER</h3><div><strong>Technical Lead</strong><p>AD Agent</p></div></div><div class="job"><span>Jan 2022 – Jan 2026</span>
+        <h3>NAVER</h3><div><strong>Researcher</strong><p>Worked on ad optimization, Cue and AI Briefing. Trained a language model from scratch to predict search behavior.</p></div></div><div class="job"><span>Feb 2021 – Jan 2022</span>
+        <h3>Hyundai Motor Company</h3><div><strong>Research Engineer</strong><p>Machine translation</p></div></div><div class="job"><span>Aug 2017 – Feb 2021</span>
+        <h3>NHN</h3><div><strong>Research Engineer</strong><p></p></div></div></div></section>
+<section id="education" class="rows"><h2>Education</h2><div><div class="job study"><span>2015 – 2017</span>
+        <div>Sogang University · Master’s degree in Computer Science</div></div><div class="job study"><span>2011 – 2015</span>
+        <div>Sogang University · Bachelor’s degree in Computer Science</div></div></div></section>
+<section id="papers" class="rows"><h2>Publications & patent</h2><div><div class="paper"><span>2026</span><div><h3><a class="" href="https://doi.org/10.1145/3773966.3778011" rel="noopener" target="_blank">Breaking Determinism: Stochastic Modeling for Reliable Off-Policy Evaluation in Ad Auctions<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></h3>
+            <p><b>Hongseon Yeom</b>*, Jaeyoul Shin*, Soojin Min, Jeongmin Yoon, Seunghak Yu, Dongyeop Kang <small>* Equal contribution</small></p><p>WSDM 2026, pp. 840–849</p></div></div><div class="paper"><span>2019</span><div><h3><a class="" href="https://doi.org/10.1016/j.csl.2019.04.008" rel="noopener" target="_blank">Unsupervised-learning-based keyphrase extraction from a single document by the effective combination of the graph-based model and the modified C-value method<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></h3>
+            <p><b>Hongseon Yeom</b>, Youngjoong Ko, Jungyun Seo <small></small></p><p>Computer Speech &amp; Language, 58, pp. 304–318</p></div></div><div class="paper patent"><span>2019</span><div><h3><a class="" href="https://patents.google.com/patent/KR102017227B1/ko" rel="noopener" target="_blank">Keyword extraction method and apparatus for science documents<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a></h3>
+      <p>Korean patent KR102017227B1 · Co-inventor</p></div></div></div></section>
+</main>
+<footer><div class="wrap"><span>© Hongseon Yeom</span><a href="#top">Back to top ↑</a></div></footer>
+</body></html>
