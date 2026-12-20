@@ -170,7 +170,48 @@ function sessions({c,dot,path,box,grad}){
   dot(89,100,16,'#e4f4ff',blue,6);
   c.lineCap='round';path([[101,112],[116,127]],blue,6.5);
 }
-const artists={ocean:sessions,auctions:auction,cue,briefing,phrases:graph};
+// Two versions of the same fictional ad. The pointer illustrates a reader's choice.
+function adCopy({c,dot,path,box,grad}){
+  box(0,0,540,210,0,grad(['#fbdfeb','#fff3f5','#ffdfda']));
+  const accent='#c94271';
+  for(let i=0;i<2;i++){
+    const x=40+i*235,y=40;
+    c.save();
+    c.shadowColor='#8e234330';c.shadowBlur=24;c.shadowOffsetY=8;
+    box(x,y,215,130,13,'white');c.restore();
+    box(x+13,y+14,189,55,7,grad(['#fce6ed','#ffd3cf'],x,y,x+190,y+60));
+    c.save();c.translate(x+108,y+45);
+    c.beginPath();c.arc(0,-12,9,Math.PI,Math.PI*2);c.strokeStyle=accent;c.lineWidth=3;c.stroke();
+    box(-16,-13,32,28,4,accent);
+    dot(-8,-7,2,'white');dot(8,-7,2,'white');c.restore();
+    box(x+14,y+81,i?94:132,8,4,accent);
+    box(x+14,y+100,i?140:82,5,3,'#d3a7b9');
+    box(x+14,y+111,i?76:104,5,3,'#ebc9d6');
+  }
+  c.save();c.lineJoin='round';c.shadowColor='#591c3d42';c.shadowBlur=12;
+  path([[436,104],[444,165],[459,151],[476,178],[489,170],[473,144],[494,142],[436,104]],'white',4,'#9f2756');
+  c.restore();
+}
+// A recommendation gallery drawn from simple shapes, without any customer imagery.
+function recommendations({c,dot,path,box,grad}){
+  box(0,0,540,210,0,grad(['#d9e7ff','#eff8ff','#d8f4fb']));
+  for(const [x,y,rot,sky,range,shade] of [
+    [126,113,-.12,'#d1dafa','#9faff0','#6976c9'],
+    [414,113,.12,'#b7eee3','#7ad5c8','#139590'],
+    [270,98,0,'#ace2ff','#74b8f3','#3477d8']
+  ]){
+    c.save();c.translate(x,y);c.rotate(rot);
+    c.shadowColor='#16437939';c.shadowOffsetY=9;c.shadowBlur=26;
+    box(-102,-68,204,136,10,'white');c.shadowColor='transparent';
+    box(-95,-61,190,122,6,grad([sky,'#f9fafc'],0,-59,0,61));c.clip();
+    dot(-52,-25,17,'#fff3c5');
+    path([[-96,19],[-57,0],[-23,15],[38,-37],[96,8],[96,64],[-96,64]],null,0,range);
+    path([[-96,3],[-32,36],[10,10],[49,31],[96,4],[96,64],[-96,64]],null,0,shade);
+    c.restore();
+  }
+}
+const artists={ocean:sessions,auctions:auction,cue,briefing,phrases:graph,
+  'ad-copy':adCopy,'image-recommendations':recommendations};
 document.querySelectorAll('[data-art]').forEach(el=>(artists[el.dataset.art]||graph)(drawing(el,540,210)));
 const bid=document.getElementById('bid');
 if(bid)bid.addEventListener('input',()=>{
